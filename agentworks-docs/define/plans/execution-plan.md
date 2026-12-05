@@ -49,8 +49,8 @@ Text form: Workspace Scan, Requirements Analysis, Delivery Planning, Implementat
 - [x] 1. Skeleton with `npm install`, `npm run dev`, `npm run seed`, `npm test`; database, seed, products API; home page with search and filters. Commit `Build: skeleton and home`
 - [x] 2. Product page and cart, with shipping rule and pytest. Commit `Build: product and cart`
 - [x] 3. Checkout and confirmation, with stock rule and pytest. Commit `Build: checkout`
-- [ ] 4. Admin products and admin orders. Commit `Build: admin`
-- [ ] 5. Vitest and one Playwright e2e placing an order (channel `chrome`, own database, starts the app)
+- [x] 4. Admin products and admin orders. Commit `Build: admin`
+- [x] 5. Vitest and one Playwright e2e placing an order (channel `chrome`, own database, starts the app)
 - [ ] 6. Run `npm test`, fix, check the 8 success criteria. Commit `Test: <fixes>`
 - [ ] 7. `SUBMISSION.md`. Commit `Deploy: submission`
 

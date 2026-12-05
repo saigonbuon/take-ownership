@@ -88,3 +88,11 @@ We have 90 minutes in total, so:
 **Context**: Implementation in progress.
 
 ---
+
+## Implementation (unit web-shop) - Steps 4 and 5: admin and tests
+**Timestamp**: 2026-12-05T03:46:55Z
+**User Message**: "(none)"
+**Agent Reply**: "Added admin products (table, add, edit) and admin orders. The first npm test run failed one Playwright test on a console error because the Google Fonts request timed out; the e2e test now answers font requests itself. Rerun passed: 12 Vitest, 15 pytest, 2 Playwright."
+**Context**: Implementation complete.
+
+---

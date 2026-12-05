@@ -1,5 +1,10 @@
 import { expect, test } from '@playwright/test'
 
+// The app runs without internet. Answer the font requests here so the test does not depend on it.
+test.beforeEach(async ({ page }) => {
+  await page.route(/fonts.(googleapis|gstatic).com/, (route) => route.fulfill({ contentType: 'text/css', body: '' }))
+})
+
 test('a customer places an order', async ({ page }) => {
   const errors: string[] = []
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
@@ -35,6 +40,38 @@ test('a customer places an order', async ({ page }) => {
   await page.getByRole('link', { name: 'Back to the store' }).click()
   await page.getByRole('link', { name: /Sạc USB-C 20 W/ }).click()
   await expect(page.getByText('In stock: 28')).toBeVisible()
+
+  expect(errors).toEqual([])
+})
+
+test('the owner adds a product, edits it and sees the order', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
+  page.on('pageerror', (error) => errors.push(error.message))
+
+  await page.goto('/admin/products')
+  await page.getByRole('button', { name: 'Add product' }).click()
+  await page.getByLabel('Name').fill('Test phone')
+  await page.getByLabel('Category').selectOption('dien-thoai')
+  await page.getByLabel('Battery (%)').fill('70')
+  await page.getByLabel('Price (₫)').fill('2000000')
+  await page.getByLabel('Stock').fill('1')
+  await page.getByRole('button', { name: 'Save product' }).click()
+  await expect(page.getByRole('status')).toHaveText('Saved Test phone')
+
+  await page.getByRole('button', { name: 'Edit Test phone' }).click()
+  await page.getByLabel('Grade').selectOption('C')
+  await page.getByLabel('Battery (%)').fill('66')
+  await page.getByRole('button', { name: 'Save product' }).click()
+
+  await page.getByRole('link', { name: 'Store' }).click()
+  const card = page.getByRole('link', { name: /Test phone/ })
+  await expect(card).toContainText('Grade C')
+  await expect(card).toContainText('Battery 66%')
+
+  await page.getByRole('link', { name: 'Admin orders' }).click()
+  await expect(page.getByTestId('order-row')).toHaveCount(1)
+  await expect(page.getByTestId('order-row')).toContainText('410.000 ₫')
 
   expect(errors).toEqual([])
 })

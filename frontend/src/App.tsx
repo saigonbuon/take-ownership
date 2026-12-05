@@ -1,5 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import Header from './components/Header'
+import AdminOrders from './pages/AdminOrders'
+import AdminProducts from './pages/AdminProducts'
 import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import Confirmation from './pages/Confirmation'
@@ -17,6 +19,8 @@ export default function App() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/confirmation/:code" element={<Confirmation />} />
+          <Route path="/admin/products" element={<AdminProducts />} />
+          <Route path="/admin/orders" element={<AdminOrders />} />
           <Route path="*" element={<p>Page not found.</p>} />
         </Routes>
       </main>
