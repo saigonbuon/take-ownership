@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 // The app runs without internet. Answer the font requests here so the test does not depend on it.
 test.beforeEach(async ({ page }) => {
-  await page.route(/fonts.(googleapis|gstatic).com/, (route) => route.fulfill({ contentType: 'text/css', body: '' }))
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.fulfill({ contentType: 'text/css', body: '' }))
 })
 
 test('a customer places an order', async ({ page }) => {

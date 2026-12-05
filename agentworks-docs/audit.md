@@ -96,3 +96,11 @@ We have 90 minutes in total, so:
 **Context**: Implementation complete.
 
 ---
+
+## Build and Verify - fixes
+**Timestamp**: 2026-12-05T03:48:08Z
+**User Message**: "(none)"
+**Agent Reply**: "Review fixes: the cart quantity field can be cleared and retyped; the Parts badge uses Raspberry as decision D-3 states; added a pytest test that reseeding restores the sample data and deletes orders. npm test passed: 12 Vitest, 16 pytest, 2 Playwright."
+**Context**: Build and Verify.
+
+---

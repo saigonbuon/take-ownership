@@ -3,6 +3,7 @@ import { api } from '../api'
 import { useCart } from '../cart'
 import { removeLine, setQuantity } from '../cartLines'
 import { Photo } from '../components/ProductBits'
+import QuantityInput from '../components/QuantityInput'
 import Totals from '../components/Totals'
 import { money } from '../format'
 import { useLoad } from '../useLoad'
@@ -33,8 +34,8 @@ export default function Cart() {
                 </td>
                 <td className="num">{money(product.price)}</td>
                 <td>
-                  <input type="number" min={1} max={product.stock} value={quantity} aria-label={`Quantity of ${product.name}`}
-                    onChange={(e) => e.target.value && setLines((current) => setQuantity(current, product.id, Number(e.target.value), product.stock))} />
+                  <QuantityInput value={lines.find((l) => l.product_id === product.id)?.quantity ?? quantity} max={product.stock} label={`Quantity of ${product.name}`}
+                    onChange={(next) => setLines((current) => setQuantity(current, product.id, next, product.stock))} />
                 </td>
                 <td className="num">{money(line_total)}</td>
                 <td>
