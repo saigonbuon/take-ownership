@@ -72,3 +72,11 @@ We have 90 minutes in total, so:
 **Context**: Implementation in progress.
 
 ---
+
+## Implementation (unit web-shop) - Step 2: product page and cart
+**Timestamp**: 2026-12-05T03:43:57Z
+**User Message**: "(none; relayed by the owner's bot: continue with product, cart, checkout, admin products, admin orders, tests, SUBMISSION.md and keep committing after each part)"
+**Agent Reply**: "Added the product page, cart page and header count, with Vitest tests for cart quantities and pytest tests for the quote and shipping. Type check clean, 8 Vitest and 8 pytest tests passed. 409172c is on origin/main."
+**Context**: Implementation in progress.
+
+---
