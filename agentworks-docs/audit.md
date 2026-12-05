@@ -80,3 +80,11 @@ We have 90 minutes in total, so:
 **Context**: Implementation in progress.
 
 ---
+
+## Implementation (unit web-shop) - Step 3: checkout
+**Timestamp**: 2026-12-05T03:44:53Z
+**User Message**: "(none)"
+**Agent Reply**: "Added checkout with required fields, the confirmation page, pytest tests for stock and orders, and the Playwright test that places an order. npm test passed: 10 Vitest, 12 pytest, 1 Playwright."
+**Context**: Implementation in progress.
+
+---
