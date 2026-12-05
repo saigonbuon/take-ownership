@@ -45,9 +45,17 @@ class CartIn(BaseModel):
     lines: list[CartLine] = Field(max_length=200)
 
 
+Phone = Annotated[str, StringConstraints(strip_whitespace=True, pattern=r"^0[0-9]{9}$")]
+Email = Annotated[str, StringConstraints(strip_whitespace=True, max_length=200, pattern=r"^[^\s@]+@[^\s@]+\.[^\s@]+$")]
+
+
+class StatusIn(BaseModel):
+    status: Literal["New", "Shipping", "Completed", "Cancelled"]
+
+
 class OrderIn(CartIn):
     name: Required
-    phone: Required
-    email: Required
+    phone: Phone
+    email: Email
     address: Required
     lines: list[CartLine] = Field(min_length=1, max_length=200)

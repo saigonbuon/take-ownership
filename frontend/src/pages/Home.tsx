@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { GradeBadge, Photo } from '../components/ProductBits'
-import { filterProducts, type Filters } from '../filter'
+import { filterProducts, sortNames, sortProducts, type Filters, type Sort } from '../filter'
 import { categoryNames, gradeMeanings, money } from '../format'
 import { useLoad } from '../useLoad'
 
@@ -10,7 +10,8 @@ export default function Home() {
   const { data, error } = useLoad(api.products, 'products')
   const [filters, setFilters] = useState<Filters>({ search: '', category: '', grade: '' })
   const set = (patch: Partial<Filters>) => setFilters({ ...filters, ...patch })
-  const shown = data && filterProducts(data, filters)
+  const [sort, setSort] = useState<Sort>('')
+  const shown = data && sortProducts(filterProducts(data, filters), sort)
 
   return (
     <>
@@ -36,6 +37,12 @@ export default function Home() {
             {Object.entries(gradeMeanings).map(([value, meaning]) => (
               <option key={value} value={value}>{value} - {meaning}</option>
             ))}
+          </select>
+        </label>
+        <label>
+          Sort by
+          <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+            {Object.entries(sortNames).map(([value, name]) => <option key={value} value={value}>{name}</option>)}
           </select>
         </label>
       </div>

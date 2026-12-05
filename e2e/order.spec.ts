@@ -37,6 +37,8 @@ test('a customer places an order', async ({ page }) => {
   await expect(page.getByTestId('order-total')).toHaveText('410.000 ₫')
   await expect(page.getByTestId('cart-count')).toHaveText('0')
 
+  await page.reload()
+  await expect(page.getByTestId('order-code')).toHaveText(code)
   await page.getByRole('link', { name: 'Back to the store' }).click()
   await page.getByRole('link', { name: /Sạc USB-C 20 W/ }).click()
   await expect(page.getByText('In stock: 28')).toBeVisible()
@@ -72,6 +74,22 @@ test('the owner adds a product, edits it and sees the order', async ({ page }) =
   await page.getByRole('link', { name: 'Admin orders' }).click()
   await expect(page.getByTestId('order-row')).toHaveCount(1)
   await expect(page.getByTestId('order-row')).toContainText('410.000 ₫')
+
+  await page.getByRole('link', { name: 'Overview' }).click()
+  await expect(page.getByTestId('revenue')).toHaveText('410.000 ₫')
+
+  page.on('dialog', (dialog) => dialog.accept())
+  await page.getByRole('link', { name: 'Admin orders' }).click()
+  await page.getByLabel(/^Status of/).selectOption('Cancelled')
+  await expect(page.getByLabel(/^Status of/)).toBeDisabled()
+  await page.getByRole('link', { name: 'My orders' }).click()
+  await page.getByLabel('Phone number').fill('0901234567')
+  await page.getByRole('button', { name: 'Find orders' }).click()
+  await expect(page.getByRole('cell', { name: 'Cancelled' })).toBeVisible()
+
+  await page.getByRole('link', { name: 'Admin products' }).click()
+  await page.getByRole('button', { name: 'Delete Test phone' }).click()
+  await expect(page.getByRole('status')).toHaveText('Deleted Test phone')
 
   expect(errors).toEqual([])
 })

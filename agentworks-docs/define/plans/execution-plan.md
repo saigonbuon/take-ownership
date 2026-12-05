@@ -55,3 +55,7 @@ Text form: Workspace Scan, Requirements Analysis, Delivery Planning, Implementat
 - [ ] 7. `SUBMISSION.md`. Commit `Deploy: submission`
 
 If time runs short, success criteria 1, 3, 4 and 5 come first. Extras start only after everything required passes.
+
+## Change after the required part passed: extras
+
+The first request left extras out of scope. The task delegated by the owner's bot allows extras once everything required passes. With `npm test` passing on the required part and time left, these were added: sorting, cart kept across refresh, phone and email checks, product delete with confirmation, order status change with restock on cancel, order lookup by phone, admin overview. This supersedes decisions D-5, D-9 and the "Out of scope" list in `requirements.md`.

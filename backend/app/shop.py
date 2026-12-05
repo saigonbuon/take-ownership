@@ -4,7 +4,7 @@ import secrets
 import string
 from datetime import datetime, timezone
 
-from sqlalchemy import Connection, insert, select, update
+from sqlalchemy import Connection, delete, insert, select, update
 
 from . import rules
 from .db import order_lines, orders, products
@@ -25,7 +25,9 @@ def get_product(conn: Connection, product_id: str) -> dict | None:
 
 
 def next_product_id(conn: Connection) -> str:
-    numbers = [int(i[1:]) for i in conn.execute(select(products.c.id)).scalars() if i[1:].isdigit()]
+    # Order lines keep the ids of deleted products, so those are never handed out again.
+    used = [*conn.execute(select(products.c.id)).scalars(), *conn.execute(select(order_lines.c.product_id)).scalars()]
+    numbers = [int(i[1:]) for i in used if i[1:].isdigit()]
     return f"d{max(numbers, default=0) + 1:02d}"
 
 
@@ -115,3 +117,38 @@ def get_order(conn: Connection, code: str) -> dict | None:
 def list_orders(conn: Connection) -> list[dict]:
     rows = conn.execute(select(orders).order_by(orders.c.created_at.desc(), orders.c.id.desc())).mappings().all()
     return [with_lines(conn, r) for r in rows]
+
+
+def delete_product(conn: Connection, product_id: str) -> bool:
+    return conn.execute(delete(products).where(products.c.id == product_id)).rowcount == 1
+
+
+def change_status(conn: Connection, code: str, status: str) -> dict | None:
+    """Cancelling returns the items to stock. A cancelled order stays cancelled."""
+    changed = conn.execute(
+        update(orders).where(orders.c.code == code, orders.c.status != "Cancelled").values(status=status)
+    )
+    order = get_order(conn, code)
+    if order and changed.rowcount != 1:
+        raise OrderRefused("A cancelled order cannot be changed")
+    if order and status == "Cancelled":
+        for line in order["lines"]:
+            conn.execute(
+                update(products)
+                .where(products.c.id == line["product_id"])
+                .values(stock=products.c.stock + line["quantity"])
+            )
+    return order
+
+
+def orders_for_phone(conn: Connection, phone: str) -> list[dict]:
+    return [o for o in list_orders(conn) if o["phone"] == phone.strip()]
+
+
+def overview(conn: Connection) -> dict:
+    all_orders = list_orders(conn)
+    return {
+        "revenue": rules.revenue([(o["status"], o["total"]) for o in all_orders]),
+        "orders": len(all_orders),
+        "low_stock": [p for p in list_products(conn) if p["stock"] <= rules.LOW_STOCK],
+    }

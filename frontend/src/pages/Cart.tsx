@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { useCart } from '../cart'
@@ -11,6 +12,12 @@ import { useLoad } from '../useLoad'
 export default function Cart() {
   const { lines, setLines } = useCart()
   const { data: quote, error } = useLoad(() => api.quote(lines), JSON.stringify(lines), true)
+
+  useEffect(() => {
+    if (!quote) return
+    const known = new Set(quote.lines.map((line) => line.product.id))
+    if (lines.some((line) => !known.has(line.product_id))) setLines(lines.filter((line) => known.has(line.product_id)))
+  }, [quote])
 
   if (lines.length === 0) return <p className="panel">Your cart is empty. <Link to="/">Browse the store</Link></p>
   if (error) return <p className="error">{error}</p>

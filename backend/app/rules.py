@@ -15,6 +15,14 @@ def totals(lines: list[tuple[int, int]]) -> dict[str, int]:
     return {"subtotal": subtotal, "shipping": shipping, "total": subtotal + shipping}
 
 
+LOW_STOCK = 3
+
+
+def revenue(orders: list[tuple[str, int]]) -> int:
+    """Sum of (status, total) pairs, leaving out cancelled orders."""
+    return sum(total for status, total in orders if status != "Cancelled")
+
+
 def stock_problem(stock: int, quantity: int) -> str | None:
     """Why this quantity cannot be bought, or None when it can."""
     if stock <= 0:

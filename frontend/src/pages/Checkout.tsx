@@ -7,7 +7,7 @@ import Totals from '../components/Totals'
 import { money } from '../format'
 import type { CustomerDetails } from '../types'
 import { useLoad } from '../useLoad'
-import { required } from '../validate'
+import { emailAddress, phoneNumber, required } from '../validate'
 
 const fields: { name: keyof CustomerDetails; label: string; autoComplete: string }[] = [
   { name: 'name', label: 'Name', autoComplete: 'name' },
@@ -44,7 +44,7 @@ export default function Checkout() {
           <div key={name}>
             <label>
               {label}
-              <input autoComplete={autoComplete} aria-invalid={!!errors[name]} {...register(name, { validate: required(label) })} />
+              <input autoComplete={autoComplete} aria-invalid={!!errors[name]} {...register(name, { validate: name === 'phone' ? phoneNumber : name === 'email' ? emailAddress : required(label) })} />
             </label>
             {errors[name] && <p className="error" role="alert">{errors[name].message}</p>}
           </div>

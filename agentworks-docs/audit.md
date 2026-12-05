@@ -104,3 +104,11 @@ We have 90 minutes in total, so:
 **Context**: Build and Verify.
 
 ---
+
+## Mid-flow change - extras added
+**Timestamp**: 2026-12-05T03:49:47Z
+**User Message**: "(none; the task delegated by the owner's bot said: Extras only if everything required passes)"
+**Agent Reply**: "The required part passed npm test, so added the seven listed extras with tests. A cancelled order stays cancelled, so stock is returned only once. npm test passed: 16 Vitest, 21 pytest, 2 Playwright."
+**Context**: Scope change recorded in execution-plan.md.
+
+---

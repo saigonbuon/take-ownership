@@ -20,3 +20,14 @@ export const addToCart = (lines: CartLine[], productId: string, quantity: number
 
 export const removeLine = (lines: CartLine[], productId: string) =>
   lines.filter((line) => line.product_id !== productId)
+
+/** Read a stored cart, dropping anything that is not a valid line. */
+export function parseLines(stored: string | null): CartLine[] {
+  try {
+    const value: unknown = JSON.parse(stored ?? '[]')
+    if (!Array.isArray(value)) return []
+    return value.filter((line) => typeof line?.product_id === 'string' && Number.isInteger(line.quantity) && line.quantity >= 1)
+  } catch {
+    return []
+  }
+}

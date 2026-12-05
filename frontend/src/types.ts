@@ -44,3 +44,9 @@ export interface Order extends CustomerDetails {
   created_at: string
   lines: { product_id: string; product_name: string; quantity: number; unit_price: number }[]
 }
+
+export interface Overview {
+  revenue: number
+  orders: number
+  low_stock: Product[]
+}

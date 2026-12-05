@@ -1,4 +1,4 @@
-import type { CartLine, CustomerDetails, Order, Product, ProductInput, Quote } from './types'
+import type { CartLine, CustomerDetails, Order, Overview, Product, ProductInput, Quote } from './types'
 
 async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   const response = await fetch(`/api${path}`, {
@@ -19,6 +19,10 @@ export const api = {
   product: (id: string) => request<Product>(`/products/${encodeURIComponent(id)}`),
   saveProduct: (body: ProductInput, id?: string) =>
     request<Product>(id ? `/products/${encodeURIComponent(id)}` : '/products', id ? 'PUT' : 'POST', body),
+  deleteProduct: (id: string) => request<boolean>(`/products/${encodeURIComponent(id)}`, 'DELETE'),
+  setStatus: (code: string, status: Order['status']) => request<Order>(`/orders/${encodeURIComponent(code)}/status`, 'PUT', { status }),
+  lookup: (phone: string) => request<Order[]>(`/lookup?phone=${encodeURIComponent(phone)}`),
+  overview: () => request<Overview>('/overview'),
   images: () => request<string[]>('/images'),
   quote: (lines: CartLine[]) => request<Quote>('/quote', 'POST', { lines }),
   placeOrder: (details: CustomerDetails, lines: CartLine[]) => request<Order>('/orders', 'POST', { ...details, lines }),

@@ -17,6 +17,18 @@ export default function AdminProducts() {
     window.scrollTo({ top: 0 })
   }
 
+  const remove = async (product: Product) => {
+    if (!window.confirm(`Delete ${product.name}?`)) return
+    try {
+      await api.deleteProduct(product.id)
+      setMessage(`Deleted ${product.name}`)
+      setEditing(null)
+    } catch (e) {
+      setMessage((e as Error).message)
+    }
+    reload()
+  }
+
   return (
     <div className="admin">
       <div className="row">
@@ -52,7 +64,12 @@ export default function AdminProducts() {
                 <td className="num">{p.battery === null ? '-' : `${p.battery}%`}</td>
                 <td className="num">{money(p.price)}</td>
                 <td className="num">{p.stock}</td>
-                <td><button className="secondary" aria-label={`Edit ${p.name}`} onClick={() => open(p)}>Edit</button></td>
+                <td>
+                  <div className="row">
+                    <button className="secondary" aria-label={`Edit ${p.name}`} onClick={() => open(p)}>Edit</button>
+                    <button className="danger" aria-label={`Delete ${p.name}`} onClick={() => remove(p)}>Delete</button>
+                  </div>
+                </td>
               </tr>
             ))}
           </tbody>

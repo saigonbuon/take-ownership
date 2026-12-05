@@ -10,6 +10,8 @@ export default function Header() {
       <nav>
         <NavLink to="/" end>Store</NavLink>
         <NavLink to="/cart">Cart<span className="count" data-testid="cart-count">{cartCount(lines)}</span></NavLink>
+        <NavLink to="/orders">My orders</NavLink>
+        <NavLink to="/admin" end>Overview</NavLink>
         <NavLink to="/admin/products">Admin products</NavLink>
         <NavLink to="/admin/orders">Admin orders</NavLink>
       </nav>
