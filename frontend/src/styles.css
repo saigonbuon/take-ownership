@@ -1,0 +1,65 @@
+:root {
+  --green: #06d6a0;
+  --marigold: #ffc145;
+  --coral: #f78c6b;
+  --blue: #118ab2;
+  --raspberry: #ef476f;
+  --ink: #073b4c;
+  --page: #f0f4f5;
+  --green-dark: #036b50;
+  --raspberry-dark: #b4143c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: 'Instrument Sans', system-ui, sans-serif; line-height: 1.5; }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 1.05rem; }
+a { color: var(--ink); }
+main, .header, footer { max-width: 1120px; margin: 0 auto; padding: 16px 24px; }
+.header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.logo { font-weight: 700; font-size: 1.35rem; text-decoration: none; }
+nav { display: flex; gap: 8px; }
+nav a { text-decoration: none; padding: 6px 14px; border-radius: 999px; font-weight: 500; }
+nav a.active { background: white; }
+footer { font-size: 0.85rem; }
+.tagline { font-family: 'Instrument Serif', serif; font-size: 1.7rem; color: var(--green-dark); margin: 0 0 16px; }
+.mono, .price, .count, td.num { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.panel { background: white; border-radius: 14px; padding: 16px; }
+.filters { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
+label { display: flex; flex-direction: column; gap: 4px; font-weight: 500; font-size: 0.9rem; }
+input, select, textarea { font: inherit; color: inherit; background: var(--page); border: 0; border-radius: 8px; padding: 9px 12px; min-width: 190px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.card { text-decoration: none; display: flex; flex-direction: column; gap: 8px; }
+.photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: var(--page); }
+.no-photo { display: flex; align-items: center; justify-content: center; }
+.meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.85rem; }
+.price { font-size: 1.05rem; font-weight: 600; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+.grade-A { background: var(--green); }
+.grade-B { background: var(--blue); color: white; }
+.grade-C { background: var(--marigold); }
+.grade-Parts { background: var(--coral); }
+.sold-out { background: var(--raspberry); color: white; }
+button, .button { font: inherit; font-weight: 600; background: var(--green); color: var(--ink); border: 0; border-radius: 999px; padding: 9px 20px; cursor: pointer; text-decoration: none; display: inline-block; }
+button.secondary, .button.secondary { background: var(--page); }
+button:disabled { opacity: 0.5; cursor: default; }
+.error { color: var(--raspberry-dark); font-weight: 500; margin: 4px 0; }
+.detail { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.battery { display: flex; align-items: center; gap: 12px; }
+.battery-track { flex: 1; max-width: 260px; height: 14px; border-radius: 999px; background: var(--page); overflow: hidden; }
+.battery-fill { height: 100%; background: var(--green); }
+.row { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
+.stack { display: flex; flex-direction: column; gap: 12px; align-items: start; }
+.columns { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; align-items: start; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 10px 8px; vertical-align: middle; }
+tbody tr:nth-child(odd) { background: var(--page); }
+td input { min-width: 0; width: 84px; background: white; }
+.thumb { width: 64px; }
+.table-wrap { overflow-x: auto; }
+.summary { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin: 0 0 12px; }
+.summary dd { margin: 0; text-align: right; font-family: 'JetBrains Mono', monospace; }
+.summary .grand { font-weight: 700; font-size: 1.1rem; }
+.form { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.form .wide { grid-column: 1 / -1; }
+.count { display: inline-block; margin-left: 6px; background: var(--marigold); border-radius: 999px; padding: 0 8px; font-size: 0.8rem; }
