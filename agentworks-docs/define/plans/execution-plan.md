@@ -51,7 +51,7 @@ Text form: Workspace Scan, Requirements Analysis, Delivery Planning, Implementat
 - [x] 3. Checkout and confirmation, with stock rule and pytest. Commit `Build: checkout`
 - [x] 4. Admin products and admin orders. Commit `Build: admin`
 - [x] 5. Vitest and one Playwright e2e placing an order (channel `chrome`, own database, starts the app)
-- [ ] 6. Run `npm test`, fix, check the 8 success criteria. Commit `Test: <fixes>`
+- [x] 6. Run `npm test`, fix, check the 8 success criteria. Commit `Test: <fixes>`
 - [ ] 7. `SUBMISSION.md`. Commit `Deploy: submission`
 
 If time runs short, success criteria 1, 3, 4 and 5 come first. Extras start only after everything required passes.
