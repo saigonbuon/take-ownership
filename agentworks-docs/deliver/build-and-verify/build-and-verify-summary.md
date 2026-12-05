@@ -22,3 +22,6 @@ Checked by measurement against a separate app instance with its own database, dr
 ## Not checked
 - Look and layout by eye.
 - Mac and Linux.
+
+## Final run
+`npm test` on the code of commit `60d2d0b`, at 11:11 +07: 16 Vitest, 21 pytest and 2 Playwright tests passed.
